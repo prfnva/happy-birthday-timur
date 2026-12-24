@@ -772,13 +772,14 @@ footer {
 <script>
 const STORAGE_KEY = 'timur-birthday-2026-progress';
 
-const events = [...document.querySelectorAll('.event')];
+const events = Array.from(document.querySelectorAll('.event'));
 
 let openedCount = 1;
+let activeEvent = -1;
 
 // Загружаем сохранённый прогресс
 try {
-  const saved = Number(localStorage.getItem(STORAGE_KEY));
+  const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
 
   if (Number.isInteger(saved) && saved >= 1 && saved <= 8) {
     openedCount = saved;
@@ -787,22 +788,19 @@ try {
   console.log('Progress storage unavailable');
 }
 
-// Обновляем доступность сюрпризов и прогресс
+// Обновляем состояние карточек
 function renderEvents() {
   events.forEach((event, index) => {
     const button = event.querySelector('.event-button');
 
+    event.classList.toggle('unlocked', index < openedCount);
+    event.classList.toggle('open', index === activeEvent);
+
     if (index < openedCount) {
-      event.classList.add('unlocked');
-
       button.disabled = false;
-      button.textContent = event.classList.contains('open')
-        ? 'Скрыть'
-        : 'Посмотреть';
-
+      button.textContent =
+        index === activeEvent ? 'Скрыть' : 'Посмотреть';
     } else {
-      event.classList.remove('unlocked', 'open');
-
       button.disabled = true;
       button.textContent = '🔒';
     }
@@ -821,21 +819,18 @@ function renderEvents() {
 function openEvent(index) {
   if (index < 0 || index >= openedCount) return;
 
-  const event = events[index];
-
-  // Если карточка уже открыта — просто закрываем её
-  if (event.classList.contains('open')) {
-    event.classList.remove('open');
+  // Повторное нажатие закрывает карточку
+  if (activeEvent === index) {
+    activeEvent = -1;
     renderEvents();
     return;
   }
 
-  // Закрываем другие карточки и открываем выбранную
-  events.forEach(item => item.classList.remove('open'));
-  event.classList.add('open');
+  // Открываем выбранную карточку
+  activeEvent = index;
 
-  // Если это последний доступный сюрприз,
-  // разблокируем следующий
+  // Разблокируем следующий сюрприз,
+  // если пользователь открыл последний доступный
   if (index === openedCount - 1 && openedCount < 8) {
     openedCount++;
 
@@ -848,16 +843,13 @@ function openEvent(index) {
 
   renderEvents();
 
-  // Оставляем выбранную карточку открытой
-  event.classList.add('open');
-
-  event.scrollIntoView({
+  events[index].scrollIntoView({
     behavior: 'smooth',
     block: 'nearest'
   });
 }
 
-// При загрузке страницы показываем сохранённый прогресс
+// Первоначальная отрисовка
 renderEvents();
 </script>
 
