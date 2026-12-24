@@ -25,6 +25,7 @@
 }
 
 * { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -205,7 +206,10 @@ h1, h2, h3 {
 
 .event:nth-child(8) .event-number { background: #f8e2ed; }
 
-.event-info { flex: 1; min-width: 0; }
+.event-info {
+  flex: 1;
+  min-width: 0;
+}
 
 .event-time {
   color: var(--coral);
@@ -234,7 +238,7 @@ h1, h2, h3 {
   flex-shrink: 0;
 }
 
-.event-button:hover {
+.event-button:hover:not(:disabled) {
   background: var(--ink);
   transform: translateY(-2px);
 }
@@ -436,7 +440,9 @@ footer {
     font-size: 11px;
   }
 
-  .event-content { padding: 0 17px 20px 68px; }
+  .event-content {
+    padding: 0 17px 20px 68px;
+  }
 
   .memories {
     grid-template-columns: repeat(2, 1fr);
@@ -508,14 +514,14 @@ footer {
 
   <div class="timeline" id="timeline">
 
-    <article class="event" data-step="0">
+    <article class="event">
       <div class="event-top">
         <div class="event-number">01</div>
         <div class="event-info">
           <div class="event-time">09:00 · Утро</div>
           <div class="event-title">Первый сюрприз ☕</div>
         </div>
-        <button class="event-button" onclick="openEvent(0)">Посмотреть</button>
+        <button type="button" class="event-button" onclick="openEvent(0)">Посмотреть</button>
       </div>
       <div class="event-content">
         <p>
@@ -526,14 +532,14 @@ footer {
       </div>
     </article>
 
-    <article class="event" data-step="1">
+    <article class="event">
       <div class="event-top">
         <div class="event-number">02</div>
         <div class="event-info">
           <div class="event-time">14:00 · После работы</div>
           <div class="event-title">Небольшая пауза ✨</div>
         </div>
-        <button class="event-button" disabled>🔒</button>
+        <button type="button" class="event-button" onclick="openEvent(1)" disabled>🔒</button>
       </div>
       <div class="event-content">
         <p>
@@ -544,14 +550,14 @@ footer {
       </div>
     </article>
 
-    <article class="event" data-step="2">
+    <article class="event">
       <div class="event-top">
         <div class="event-number">03</div>
         <div class="event-info">
           <div class="event-time">14:30 · Сладкий момент</div>
           <div class="event-title">Сладкий момент ❤️</div>
         </div>
-        <button class="event-button" disabled>🔒</button>
+        <button type="button" class="event-button" onclick="openEvent(2)" disabled>🔒</button>
       </div>
       <div class="event-content">
         <p>
@@ -562,14 +568,14 @@ footer {
       </div>
     </article>
 
-    <article class="event" data-step="3">
+    <article class="event">
       <div class="event-top">
         <div class="event-number">04</div>
         <div class="event-info">
           <div class="event-time">15:00 · Маленький сюрприз</div>
           <div class="event-title">Для твоего хобби 🥋</div>
         </div>
-        <button class="event-button" disabled>🔒</button>
+        <button type="button" class="event-button" onclick="openEvent(3)" disabled>🔒</button>
       </div>
       <div class="event-content">
         <p>
@@ -580,14 +586,14 @@ footer {
       </div>
     </article>
 
-    <article class="event" data-step="4">
+    <article class="event">
       <div class="event-top">
         <div class="event-number">05</div>
         <div class="event-info">
           <div class="event-time">16:00–19:00 · Активная часть</div>
           <div class="event-title">Время приключений 🎉</div>
         </div>
-        <button class="event-button" disabled>🔒</button>
+        <button type="button" class="event-button" onclick="openEvent(4)" disabled>🔒</button>
       </div>
       <div class="event-content">
         <p>
@@ -603,14 +609,14 @@ footer {
       </div>
     </article>
 
-    <article class="event" data-step="5">
+    <article class="event">
       <div class="event-top">
         <div class="event-number">06</div>
         <div class="event-info">
           <div class="event-time">Вечер · Ужин</div>
           <div class="event-title">Вечер вдвоём ❤️</div>
         </div>
-        <button class="event-button" disabled>🔒</button>
+        <button type="button" class="event-button" onclick="openEvent(5)" disabled>🔒</button>
       </div>
       <div class="event-content">
         <p>
@@ -626,14 +632,14 @@ footer {
       </div>
     </article>
 
-    <article class="event" data-step="6">
+    <article class="event">
       <div class="event-top">
         <div class="event-number">07</div>
         <div class="event-info">
           <div class="event-time">Ночь · Продолжение</div>
           <div class="event-title">Продолжение вечера 🍸</div>
         </div>
-        <button class="event-button" disabled>🔒</button>
+        <button type="button" class="event-button" onclick="openEvent(6)" disabled>🔒</button>
       </div>
       <div class="event-content">
         <p>
@@ -649,14 +655,14 @@ footer {
       </div>
     </article>
 
-    <article class="event" data-step="7">
+    <article class="event">
       <div class="event-top">
         <div class="event-number">08</div>
         <div class="event-info">
-          <div class="event-time">The last surprise ❤️</div>
+          <div class="event-time">The last surprise</div>
           <div class="event-title">Самое важное 💌</div>
         </div>
-        <button class="event-button" disabled>🔒</button>
+        <button type="button" class="event-button" onclick="openEvent(7)" disabled>🔒</button>
       </div>
       <div class="event-content">
         <p>
@@ -770,87 +776,101 @@ footer {
 </footer>
 
 <script>
-const STORAGE_KEY = 'timur-birthday-2026-progress';
+(function () {
+  'use strict';
 
-const events = Array.from(document.querySelectorAll('.event'));
+  const STORAGE_KEY = 'timur-birthday-2026-progress';
+  const events = Array.from(document.querySelectorAll('.event'));
 
-let openedCount = 1;
-let activeEvent = -1;
+  let openedCount = 1;
+  let activeEvent = -1;
 
-// Загружаем сохранённый прогресс
-try {
-  const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+  // Читаем сохранённый прогресс
+  try {
+    const saved = Number(localStorage.getItem(STORAGE_KEY));
 
-  if (Number.isInteger(saved) && saved >= 1 && saved <= 8) {
-    openedCount = saved;
-  }
-} catch (error) {
-  console.log('Progress storage unavailable');
-}
-
-// Обновляем состояние карточек
-function renderEvents() {
-  events.forEach((event, index) => {
-    const button = event.querySelector('.event-button');
-
-    event.classList.toggle('unlocked', index < openedCount);
-    event.classList.toggle('open', index === activeEvent);
-
-    if (index < openedCount) {
-      button.disabled = false;
-      button.textContent =
-        index === activeEvent ? 'Скрыть' : 'Посмотреть';
-    } else {
-      button.disabled = true;
-      button.textContent = '🔒';
+    if (
+      Number.isInteger(saved) &&
+      saved >= 1 &&
+      saved <= events.length
+    ) {
+      openedCount = saved;
     }
-  });
+  } catch (error) {
+    console.warn('Не удалось прочитать прогресс:', error);
+  }
 
-  const percent = (openedCount / 8) * 100;
+  // Обновляем карточки, кнопки и прогресс
+  function renderEvents() {
+    events.forEach(function (event, index) {
+      const button = event.querySelector('.event-button');
 
-  document.getElementById('progressFill').style.width =
-    percent + '%';
+      const isUnlocked = index < openedCount;
+      const isOpen = index === activeEvent;
 
-  document.getElementById('progressLabel').textContent =
-    `Открыто ${openedCount} из 8 сюрпризов`;
-}
+      event.classList.toggle('unlocked', isUnlocked);
+      event.classList.toggle('open', isOpen);
 
-// Открываем выбранный сюрприз
-function openEvent(index) {
-  if (index < 0 || index >= openedCount) return;
+      button.disabled = !isUnlocked;
 
-  // Повторное нажатие закрывает карточку
-  if (activeEvent === index) {
-    activeEvent = -1;
+      if (isUnlocked) {
+        button.textContent = isOpen ? 'Скрыть' : 'Посмотреть';
+      } else {
+        button.textContent = '🔒';
+      }
+    });
+
+    const progress = document.getElementById('progressFill');
+    const label = document.getElementById('progressLabel');
+
+    progress.style.width =
+      (openedCount / events.length * 100) + '%';
+
+    label.textContent =
+      'Открыто ' + openedCount + ' из ' + events.length + ' сюрпризов';
+  }
+
+  // Открываем карточку по её номеру
+  window.openEvent = function (index) {
+    if (!Number.isInteger(index)) return;
+    if (index < 0 || index >= events.length) return;
+    if (index >= openedCount) return;
+
+    // Если карточка уже открыта — закрываем её
+    if (activeEvent === index) {
+      activeEvent = -1;
+      renderEvents();
+      return;
+    }
+
+    // Показываем выбранную карточку
+    activeEvent = index;
+
+    // Если открыли последний доступный сюрприз,
+    // разблокируем следующий
+    if (index === openedCount - 1 && openedCount < events.length) {
+      openedCount++;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, String(openedCount));
+      } catch (error) {
+        console.warn('Не удалось сохранить прогресс:', error);
+      }
+    }
+
     renderEvents();
-    return;
-  }
 
-  // Открываем выбранную карточку
-  activeEvent = index;
+    // Прокручиваем страницу к открытой карточке
+    events[index].scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest'
+    });
+  };
 
-  // Разблокируем следующий сюрприз,
-  // если пользователь открыл последний доступный
-  if (index === openedCount - 1 && openedCount < 8) {
-    openedCount++;
-
-    try {
-      localStorage.setItem(STORAGE_KEY, String(openedCount));
-    } catch (error) {
-      console.log('Progress could not be saved');
-    }
-  }
-
+  // Первоначальная отрисовка
   renderEvents();
 
-  events[index].scrollIntoView({
-    behavior: 'smooth',
-    block: 'nearest'
-  });
-}
-
-// Первоначальная отрисовка
-renderEvents();
+})();
 </script>
 
 </body>
