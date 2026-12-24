@@ -1,123 +1,906 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff8ec"><title>Timur's Birthday · 25.12</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8ec">
+<title>Timur's Birthday · 25.12</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
-:root{--ink:#17434b;--muted:#668087;--coral:#ff806d;--yellow:#ffd66b;--aqua:#a9e4df;--cream:#fff8ec;--white:#fff;--shadow:0 15px 38px rgba(23,67,75,.10)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-button,a{font:inherit}.wrap{max-width:1060px;margin:auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.nav-date{font-size:12px;color:var(--muted);font-weight:700}
-.hero{display:grid;grid-template-columns:1fr .9fr;gap:30px;align-items:center;padding:56px 0 68px}
-.eyebrow{display:inline-block;background:#fff;border:1px solid #f1e7d6;border-radius:99px;padding:9px 14px;font-size:11px;font-weight:800;letter-spacing:.09em;color:#a66d36;text-transform:uppercase}
-h1{font:800 clamp(54px,8vw,90px)/.94 'Playfair Display',serif;letter-spacing:-.05em;margin:22px 0 18px}h1 span{color:var(--coral);font-style:italic}
-.lead{font-size:16px;line-height:1.8;color:var(--muted);max-width:470px}.date-pill{display:inline-block;background:var(--yellow);padding:12px 17px;border-radius:13px;font-weight:800;margin-top:12px}
-.art{height:360px;position:relative;display:grid;place-items:center}.sun{position:absolute;width:255px;height:255px;border-radius:50%;background:linear-gradient(145deg,#ffe68c,#ffb77c);top:15px;right:13%}.ocean{position:absolute;bottom:16px;width:100%;height:160px;border-radius:55% 45% 20px 20px;background:linear-gradient(160deg,#b9ece5,#70c8c7);transform:rotate(-4deg)}.ocean:before,.ocean:after{content:"";position:absolute;left:8%;right:8%;height:24px;border-top:3px solid #ffffffaa;border-radius:50%}.ocean:before{top:42px}.ocean:after{top:94px;left:27%}.palm{position:absolute;right:0;top:40px;font-size:110px;z-index:2;filter:drop-shadow(0 10px 6px #17434b20)}.board{position:absolute;z-index:3;bottom:15px;left:18%;width:49px;height:190px;border-radius:50%;background:linear-gradient(90deg,#ff806d,#ffb18e);border:5px solid #fff;transform:rotate(21deg)}.sun-tag{position:absolute;left:0;top:20px;z-index:4;background:white;padding:13px 17px;border-radius:17px;box-shadow:var(--shadow);font-weight:800;transform:rotate(-6deg)}.sun-tag small{display:block;color:var(--coral);font-size:9px;letter-spacing:.15em}
-.section{padding:30px 0 65px}.center{text-align:center}.kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--coral);text-transform:uppercase}h2{font:700 clamp(32px,5vw,46px)/1.1 'Playfair Display',serif;margin:10px 0}.muted{color:var(--muted);line-height:1.7;font-size:14px}
-.progress-wrap{max-width:650px;margin:26px auto 30px;background:#e8eee7;height:8px;border-radius:20px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--coral));transition:width .35s}
-.progress-label{text-align:center;color:var(--muted);font-size:11px;font-weight:700;margin-top:-20px;margin-bottom:25px}
-.timeline{max-width:720px;margin:auto;display:grid;gap:13px}.event{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}.emoji{height:56px;width:56px;border-radius:19px;background:white;box-shadow:0 5px 18px #17434b10;display:grid;place-items:center;font-size:24px;border:1px solid #f0eee5}
-.event-card{background:#fff;border:1px solid #f0eee5;border-radius:20px;padding:17px 19px;box-shadow:0 7px 22px #17434b08}.event-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.time{font-size:9px;font-weight:800;letter-spacing:.12em;color:#b9784d;background:#fff2e9;padding:6px 8px;border-radius:7px}.event h3{font-size:16px;margin:0}.event p{font-size:13px;line-height:1.65;color:var(--muted);margin:9px 0 0}
-.reveal-btn,.map-btn,.secret-btn{border:0;border-radius:11px;padding:10px 13px;font-size:11px;font-weight:800;cursor:pointer;min-height:42px;margin-top:12px}.reveal-btn{background:#e8f7f4;color:#17645e}.map-btn{background:#fff1dc;color:#94652e;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.locked .event-card{background:#fffdf8}.locked .event-card p,.locked .event-head .time{display:none}.locked .event-head h3{color:#8ca0a0}.locked .emoji{background:#fff7df}.hidden-details{display:none}.event.open .hidden-details{display:block}.event.open .event-card{border-color:#bce2da}
-.tip{max-width:720px;margin:20px auto 0;background:#fff6d9;color:#87642c;border-radius:14px;padding:14px 16px;font-size:12px;line-height:1.6}
-.secret{max-width:720px;margin:50px auto 0;background:linear-gradient(135deg,#d9f2ed,#fff0d5);border-radius:26px;padding:30px;text-align:center}.secret .gift{font-size:40px}.secret h3{font:700 28px 'Playfair Display';margin:8px 0}.secret p{color:#58777b;font-size:13px;line-height:1.7}.secret-btn{background:var(--coral);color:#fff;padding:13px 19px}.secret-message{display:none;margin:18px auto 0;max-width:500px;padding:18px;background:#ffffffb8;border-radius:16px;color:var(--ink);line-height:1.8}.secret.revealed .secret-message{display:block}.secret.revealed .gift{animation:pop .5s ease}
-.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin:25px auto 0}.memory{min-height:130px;border-radius:18px;background:linear-gradient(145deg,#ffe6a4,#ffd0c2);display:grid;place-items:center;text-align:center;padding:15px;color:#795d48;font-size:12px;font-weight:700}.memory:nth-child(2){background:linear-gradient(145deg,#bdece5,#d8eff4)}.memory:nth-child(3){background:linear-gradient(145deg,#f6d9e4,#ffe7b6)}.memory span{font-size:27px;display:block;margin-bottom:8px}
-.love{margin:55px auto 70px;max-width:800px;text-align:center;padding:40px 24px;background:#fff;border:1px solid #f0eee5;border-radius:28px}.love .heart{font-size:30px}.love p{max-width:570px;margin:12px auto;color:var(--muted);line-height:1.8;font-size:14px}
-footer{text-align:center;padding:0 20px 32px;color:#91a4a2;font-size:10px;letter-spacing:.13em}
-@keyframes pop{50%{transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding:38px 0 42px;gap:0}.art{height:290px}.sun{width:215px;height:215px;right:12%}.palm{font-size:90px;right:3%;top:28px}.ocean{height:130px}.board{height:150px;width:42px}.event{grid-template-columns:46px 1fr;gap:10px}.emoji{width:46px;height:46px;border-radius:15px;font-size:21px}.event-card{padding:15px;border-radius:17px}.memories{grid-template-columns:1fr 1fr}.memory:last-child{grid-column:span 2}.nav-date{font-size:10px}}
+:root {
+  --cream: #fff8ec;
+  --paper: #fffdf8;
+  --ink: #17434b;
+  --muted: #71868a;
+  --teal: #42b9b1;
+  --coral: #f47f6b;
+  --yellow: #ffd36b;
+  --pink: #f6b6b0;
+  --line: #f0e9dc;
+  --shadow: 0 12px 35px rgba(23,67,75,.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(900px, calc(100% - 36px));
+  margin: auto;
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 75px 20px 65px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #ffe2b4 0, transparent 25%),
+    radial-gradient(circle at 85% 15%, #c9eee5 0, transparent 28%),
+    linear-gradient(145deg, #fff8ec, #fff0df);
+}
+
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: white;
+  color: var(--coral);
+  border-radius: 50px;
+  padding: 9px 17px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: var(--shadow);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 8vw, 76px);
+  line-height: 1.08;
+  margin: 25px 0 15px;
+}
+
+.hero h1 span {
+  color: var(--coral);
+}
+
+.hero-date {
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.lead {
+  max-width: 550px;
+  margin: 25px auto;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #557176;
+}
+
+.hero-decoration {
+  position: absolute;
+  font-size: 75px;
+  opacity: .85;
+  pointer-events: none;
+}
+
+.decoration-left {
+  left: 5%;
+  bottom: 8%;
+  transform: rotate(-15deg);
+}
+
+.decoration-right {
+  right: 5%;
+  top: 12%;
+  transform: rotate(12deg);
+}
+
+.hero-bottom {
+  font-size: 24px;
+  margin-top: 25px;
+  letter-spacing: 10px;
+}
+
+.section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading .small {
+  color: var(--coral);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 5vw, 43px);
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 550px;
+  margin: auto;
+}
+
+.timeline {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.event {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgba(23,67,75,.04);
+  overflow: hidden;
+  transition: .25s;
+}
+
+.event.unlocked {
+  border-color: #c5e8df;
+}
+
+.event-top {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.event-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  background: #e2f4ef;
+  color: var(--ink);
+}
+
+.event:nth-child(2) .event-number,
+.event:nth-child(5) .event-number {
+  background: #ffe9d6;
+}
+
+.event:nth-child(3) .event-number,
+.event:nth-child(6) .event-number {
+  background: #ffe4e0;
+}
+
+.event:nth-child(4) .event-number,
+.event:nth-child(7) .event-number {
+  background: #fff1c9;
+}
+
+.event:nth-child(8) .event-number {
+  background: #f8e2ed;
+}
+
+.event-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-time {
+  color: var(--coral);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.event-title {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.event-lock {
+  color: #9aabad;
+  font-size: 19px;
+}
+
+.event-button {
+  border: 0;
+  border-radius: 50px;
+  padding: 10px 16px;
+  background: var(--teal);
+  color: white;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s;
+  flex-shrink: 0;
+}
+
+.event-button:hover {
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+.event-button:disabled {
+  background: #e8e9e5;
+  color: #9aabad;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.event-content {
+  display: none;
+  padding: 0 22px 24px 84px;
+  animation: appear .35s ease;
+}
+
+.event.open .event-content {
+  display: block;
+}
+
+.event-content p {
+  color: #60777b;
+  line-height: 1.8;
+  margin: 0 0 15px;
+  font-size: 14px;
+}
+
+.event-link {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--ink);
+  background: #e6f5f1;
+  padding: 11px 17px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 5px;
+}
+
+.event-link:hover {
+  background: #ccece3;
+}
+
+.next-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+.progress-wrap {
+  max-width: 400px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.progress-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.progress-track {
+  background: #e9e9df;
+  height: 7px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 12.5%;
+  background: linear-gradient(90deg, var(--teal), var(--yellow));
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+.memories-section {
+  background: #e9f6f1;
+  padding: 75px 0;
+}
+
+.memories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 720px;
+  margin: 25px auto 0;
+}
+
+.memory-video-card {
+  background: #fff;
+  border: 1px solid #f0eee5;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 7px 22px rgba(23,67,75,.05);
+}
+
+.memory-video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #17434b;
+}
+
+.memory-video-card p {
+  text-align: center;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 12px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.memory-intro {
+  text-align: center;
+  color: #60777b;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: auto;
+  font-size: 14px;
+}
+
+.love-section {
+  padding: 85px 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 10% 80%, #ffe5d6, transparent 25%),
+    radial-gradient(circle at 90% 20%, #d9f1e9, transparent 25%),
+    var(--cream);
+}
+
+.love-card {
+  max-width: 650px;
+  margin: auto;
+  background: rgba(255,255,255,.8);
+  border: 1px solid white;
+  box-shadow: var(--shadow);
+  padding: 40px 30px;
+  border-radius: 28px;
+}
+
+.love-card .heart {
+  font-size: 42px;
+}
+
+.love-card h2 {
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.love-card p {
+  line-height: 1.9;
+  color: #60777b;
+  font-size: 15px;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: var(--coral);
+  margin-top: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8b9b98;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 510px;
+  }
+
+  .hero-decoration {
+    font-size: 48px;
+  }
+
+  .decoration-left {
+    left: 2%;
+  }
+
+  .decoration-right {
+    right: 2%;
+  }
+
+  .section {
+    padding: 55px 0;
+  }
+
+  .event-top {
+    padding: 15px;
+    gap: 11px;
+  }
+
+  .event-number {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+  }
+
+  .event-title {
+    font-size: 14px;
+  }
+
+  .event-button {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .event-content {
+    padding: 0 17px 20px 68px;
+  }
+
+  .memories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .memory-video-card p {
+    font-size: 12px;
+  }
+
+  .love-card {
+    padding: 32px 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .event-button {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .event-title {
+    font-size: 13px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-<nav><div class="brand">✦ A day made for you</div><div class="nav-date">DA NANG · 25 DECEMBER</div></nav>
-<section class="hero">
-<div>
-<div class="eyebrow">☀️ 25 декабря · birthday edition</div>
-<h1>Happy Birthday,<br><span>Тимур!</span></h1>
-<p class="lead">One day. A thousand memories. Just you & me. Сегодня я приготовила для тебя маленькое приключение — сюрприз за сюрпризом. ❤️</p>
-<div class="date-pill">🎂 25.12.1997 · 29 лет</div>
-</div>
-<div class="art" aria-label="Sunny tropical beach illustration"><div class="sun"></div><div class="ocean"></div><div class="palm">🌴</div><div class="board"></div><div class="sun-tag"><small>BIRTHDAY MODE</small>ON! ✨</div></div>
-</section>
+
+<header class="hero">
+  <div class="hero-decoration decoration-left">🌴</div>
+  <div class="hero-decoration decoration-right">☀️</div>
+
+  <div class="hero-content">
+    <div class="eyebrow">A special day for you</div>
+
+    <h1>Happy Birthday,<br><span>Тимур!</span></h1>
+
+    <div class="hero-date">25.12.1997 · 29 ЛЕТ</div>
+
+    <p class="lead">
+      One day. A thousand memories. Just you & me.
+      Сегодня я приготовила для тебя маленькое приключение,
+      пупсик — сюрприз за сюрпризом. ❤️
+    </p>
+
+    <div class="hero-bottom">🌺 🥥 🌊</div>
+  </div>
+</header>
+
+<main>
 
 <section class="section">
-<div class="center"><div class="kicker">YOUR SPECIAL ITINERARY</div><h2>Твой день рождения 🎉</h2><p class="muted">После каждого этапа нажимай кнопку сам — и узнавай, что ждёт тебя дальше.<br>No spoilers. One surprise at a time…</p></div>
-<div class="progress-wrap"><div class="progress" id="progress"></div></div><div class="progress-label" id="progressLabel">1 из 8 этапов открыто</div>
-<div class="timeline" id="timeline"></div>
-<div class="tip">💡 Сначала открыт только первый этап. Когда закончишь, нажми кнопку внизу карточки — следующий сюрприз появится только по твоему нажатию.</div>
+  <div class="container">
 
-<div class="secret" id="secret">
-<div class="gift">🎁</div><div class="kicker">THE LAST LITTLE SECRET</div><h3>One more thing…</h3><p>Финальное послание откроется после всех приключений.</p>
-<button class="secret-btn" id="secretBtn" type="button">Открыть мой секрет ✨</button>
-<div class="secret-message" id="secretMessage">Ты — моё любимое приключение. И я очень рада проживать эту жизнь рядом с тобой. Люблю тебя, Тимур! ❤️<br><br><b>To be continued…</b></div>
-</div>
-</section>
+    <div class="section-heading">
+      <div class="small">Your birthday adventure</div>
+      <h2>Твой день рождения 🎉</h2>
+      <p>
+        Сегодня всё будет немного по-особенному.
+        Открывай сюрпризы по порядку — впереди целый день,
+        который я приготовила для тебя.
+      </p>
+    </div>
 
-<section class="section">
-<div class="center"><div class="kicker">LITTLE TIME CAPSULE</div><h2>Our memories 📸</h2><p class="muted">A few favourite moments with my favourite person.</p></div>
-<div class="memories"><div class="memory"><div><span>📷</span>Our first adventures</div></div><div class="memory"><div><span>🌅</span>Beautiful sunsets</div></div><div class="memory"><div><span>🤍</span>More memories to come</div></div></div>
-<p class="muted center" style="font-size:11px;margin-top:12px">Здесь можно позже заменить цветные карточки вашими совместными фотографиями.</p>
-</section>
-
-<section class="love"><div class="heart">💛</div><div class="kicker">ONE MORE THING</div><h2>The best is yet to come</h2><p>Я хочу, чтобы этот день напомнил тебе, как сильно ты любим. Спасибо, что рядом со мной каждый день превращается в маленькое приключение. С днём рождения, мой любимый!</p></section>
-<footer>ONE DAY · EIGHT SURPRISES · MADE WITH LOVE FOR TIMUR</footer>
-</div>
-<script>
-const events=[
-{emoji:"☀️",time:"09:00 · MORNING",title:"Wake up, birthday boy!",text:"Начинаем твой день спокойно и вкусно. Я приготовила завтрак дома — just for you. Сегодня никуда не спешим.",button:"Завтрак окончен — что дальше?"},
-{emoji:"🥐",time:"14:00 · AFTER WORK",title:"A coffee & lunch date",text:"После работы — небольшой перекус или уютная кофейня. Выбираем что-нибудь вкусное и отдыхаем перед вечерним приключением.",map:"https://www.google.com/maps/search/?api=1&query=coffee+shops+Da+Nang+Vietnam",mapLabel:"Найти кофейню в Дананге",button:"Готов к следующему сюрпризу?"},
-{emoji:"🎂",time:"14:30 · MAKE A WISH",title:"Cake, candles & birthday kisses",text:"Дома нас уже ждёт кое-что сладкое: доставленный торт, свечи и самое важное желание. Make a wish, birthday boy! ❤️",button:"Свечи задуты — открыть дальше"},
-{emoji:"🥋",time:"15:00 · FOR MY FIGHTER",title:"A little something for my fighter",text:"Твой BJJ Kit! Маленький набор для тренировок, собранный с любовью. Keep rolling, keep growing. Happy 29th!",button:"Подарок открыт — let's go!"},
-{emoji:"🌊",time:"16:00–19:00 · WATERPARK TIME",title:"Let's make a splash!",text:"Следующая остановка — Mikazuki Water Park 365. Горки, бассейны и несколько часов веселья. Get ready for some water adventures!",map:"https://maps.app.goo.gl/M62m4EA6W5s3Tvhq5?g_st=ic",mapLabel:"Открыть Mikazuki в Google Maps",button:"Время высыхать и искать тако"},
-{emoji:"🌮",time:"EVENING · DINNER DATE",title:"Taco time!",text:"После воды — мексиканская кухня, вкусный ужин и время только для нас двоих. ¡Buen provecho! Ресторан пока остаётся маленьким сюрпризом.",map:"https://www.google.com/maps/search/?api=1&query=Mexican+restaurant+Da+Nang+Vietnam",mapLabel:"Мексиканские рестораны в Дананге",button:"Ужин окончен — ещё один сюрприз"},
-{emoji:"🍸",time:"NIGHT · ONE MORE STOP",title:"One more drink?",text:"Завершим этот день коктейлем в баре. Никакой спешки — just us, good drinks and birthday vibes.",map:"https://www.google.com/maps/search/?api=1&query=cocktail+bar+Da+Nang+Vietnam",mapLabel:"Коктейль-бары в Дананге",button:"Открыть последнее послание"},
-{emoji:"❤️",time:"ALWAYS · MY FAVOURITE PERSON",title:"The best part of my life",text:"29 years ago, the world got you. And I'm so lucky that one day our paths crossed. Желаю тебе новых приключений, побед, счастья и исполнения самых смелых желаний. И надеюсь быть рядом во всех них. Люблю тебя!",button:null}
-];
-const timeline=document.getElementById("timeline");
-const progress=document.getElementById("progress");
-const progressLabel=document.getElementById("progressLabel");
-const STORAGE_KEY="timur-birthday-2026-progress";
-let opened=1;
-try { const saved=Number(localStorage.getItem(STORAGE_KEY)); if(saved>=1 && saved<=events.length) opened=saved; } catch(e) {}
-function renderEvents(){
-  timeline.innerHTML=events.slice(0,opened).map((e,i)=>{
-    const isCurrent=i===opened-1;
-    return `<article class="event ${isCurrent?"open":"completed"}">
-      <div class="emoji">${e.emoji}</div>
-      <div class="event-card">
-        <div class="event-head"><span class="time">${e.time}</span><h3>${e.title}</h3></div>
-        <div class="hidden-details" style="display:block"><p>${e.text}</p>
-        ${e.map?`<a class="map-btn" href="${e.map}" target="_blank" rel="noopener">📍 ${e.mapLabel} ↗</a>`:""}
-        ${isCurrent && e.button?`<div><button type="button" class="reveal-btn" id="nextStep">${e.button} ✨</button></div>`:""}
-        </div>
+    <div class="progress-wrap">
+      <div class="progress-label" id="progressLabel">
+        Открыто 1 из 8 сюрпризов
       </div>
-    </article>`;
-  }).join("");
-  progress.style.width=(opened/events.length*100)+"%";
-  progressLabel.textContent=`${opened} из ${events.length} этапов открыто`;
-  const next=document.getElementById("nextStep");
-  if(next) next.addEventListener("click",()=>{
-    if(opened<events.length){
-      opened++;
-      try { localStorage.setItem(STORAGE_KEY,String(opened)); } catch(e) {}
-      renderEvents();
-      const current=timeline.lastElementChild;
-      current?.scrollIntoView({behavior:"smooth",block:"center"});
-    }
-    if(opened===events.length){
-      document.getElementById("secret").scrollIntoView({behavior:"smooth",block:"center"});
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+
+      <article class="event unlocked" data-step="0">
+        <div class="event-top">
+          <div class="event-number">01</div>
+          <div class="event-info">
+            <div class="event-time">09:00 · Утро</div>
+            <div class="event-title">Завтрак дома ☕</div>
+          </div>
+          <button class="event-button" onclick="openEvent(0)">Открыть</button>
+        </div>
+        <div class="event-content">
+          <p>
+            Тимурчик, начинаем твой день спокойно и вкусно.
+            Я приготовила завтрак дома — just for you.
+            Сегодня никуда не спешим. ❤️
+          </p>
+        </div>
+      </article>
+
+      <article class="event" data-step="1">
+        <div class="event-top">
+          <div class="event-number">02</div>
+          <div class="event-info">
+            <div class="event-time">14:00 · После работы</div>
+            <div class="event-title">Время выдохнуть ☕</div>
+          </div>
+          <button class="event-button" disabled>🔒</button>
+        </div>
+        <div class="event-content">
+          <p>
+            Рабочий день позади! Немного отдыха, кофе
+            и вкусный перекус. Самое время переключиться
+            на праздничное настроение.
+          </p>
+        </div>
+      </article>
+
+      <article class="event" data-step="2">
+        <div class="event-top">
+          <div class="event-number">03</div>
+          <div class="event-info">
+            <div class="event-time">14:30 · Сладкий момент</div>
+            <div class="event-title">Торт и свечи 🎂</div>
+          </div>
+          <button class="event-button" disabled>🔒</button>
+        </div>
+        <div class="event-content">
+          <p>
+            Без торта день рождения не считается!
+            Загадывай желание, задувай свечи и пусть
+            новый год твоей жизни будет невероятным.
+          </p>
+        </div>
+      </article>
+
+      <article class="event" data-step="3">
+        <div class="event-top">
+          <div class="event-number">04</div>
+          <div class="event-info">
+            <div class="event-time">15:00 · Маленький сюрприз</div>
+            <div class="event-title">Your BJJ Kit 🥋</div>
+          </div>
+          <button class="event-button" disabled>🔒</button>
+        </div>
+        <div class="event-content">
+          <p>
+            Твой BJJ Kit, бэйб! Маленький набор для тренировок,
+            собранный с любовью. Keep rolling, keep growing.
+            Happy 29th!
+          </p>
+        </div>
+      </article>
+
+      <article class="event" data-step="4">
+        <div class="event-top">
+          <div class="event-number">05</div>
+          <div class="event-info">
+            <div class="event-time">16:00–19:00 · Активная часть</div>
+            <div class="event-title">Mikazuki Water Park 365 🌊</div>
+          </div>
+          <button class="event-button" disabled>🔒</button>
+        </div>
+        <div class="event-content">
+          <p>
+            Время развлечений! Нас ждут вода, горки,
+            бассейны и несколько часов полного отдыха.
+            Сегодня можно снова почувствовать себя ребёнком!
+          </p>
+          <a class="event-link"
+             href="https://www.google.com/maps/search/?api=1&query=Mikazuki+Water+Park+365+Da+Nang"
+             target="_blank" rel="noopener">
+            📍 Открыть на карте
+          </a>
+        </div>
+      </article>
+
+      <article class="event" data-step="5">
+        <div class="event-top">
+          <div class="event-number">06</div>
+          <div class="event-info">
+            <div class="event-time">Вечер · Ужин</div>
+            <div class="event-title">Mexican dinner 🌮</div>
+          </div>
+          <button class="event-button" disabled>🔒</button>
+        </div>
+        <div class="event-content">
+          <p>
+            После активного дня отправляемся за вкусной
+            мексиканской едой. Тако, настроение и время
+            только для нас двоих. ❤️
+          </p>
+          <a class="event-link"
+             href="https://www.google.com/maps/search/?api=1&query=Mexican+restaurant+Da+Nang"
+             target="_blank" rel="noopener">
+            📍 Найти ресторан
+          </a>
+        </div>
+      </article>
+
+      <article class="event" data-step="6">
+        <div class="event-top">
+          <div class="event-number">07</div>
+          <div class="event-info">
+            <div class="event-time">Ночь · Продолжение</div>
+            <div class="event-title">One more drink 🍸</div>
+          </div>
+          <button class="event-button" disabled>🔒</button>
+        </div>
+        <div class="event-content">
+          <p>
+            А теперь немного вечерней атмосферы,
+            коктейлей и разговоров. Не хочется,
+            чтобы этот день заканчивался!
+          </p>
+          <a class="event-link"
+             href="https://www.google.com/maps/search/?api=1&query=Cocktail+bar+Da+Nang"
+             target="_blank" rel="noopener">
+            📍 Найти бар
+          </a>
+        </div>
+      </article>
+
+      <article class="event" data-step="7">
+        <div class="event-top">
+          <div class="event-number">08</div>
+          <div class="event-info">
+            <div class="event-time">The last surprise ❤️</div>
+            <div class="event-title">A little message for you</div>
+          </div>
+          <button class="event-button" disabled>🔒</button>
+        </div>
+        <div class="event-content">
+          <p>
+            29 years ago, the world got you.
+            И я так счастлива, что однажды наши пути пересеклись.
+            Желаю тебе новых приключений, побед, счастья
+            и исполнения самых смелых желаний.
+            И надеюсь быть рядом во всех них, крошка.
+            Люблю тебя!
+          </p>
+          <p>С днём рождения, мой любимый человек! ❤️</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="next-note">
+      Каждый сюрприз открывается по очереди ✨
+    </p>
+
+  </div>
+</section>
+
+<section class="memories-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="small">Our little time machine</div>
+      <h2>Birthday memories 🎂</h2>
+      <p class="memory-intro">
+        Четыре года, четыре дня рождения и столько
+        воспоминаний. Пусть впереди их будет ещё больше!
+      </p>
+    </div>
+
+    <div class="memories">
+
+      <div class="memory-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="videos/candles-2022.mov" type="video/quicktime">
+        </video>
+        <p>🎂 2022 · Birthday memories</p>
+      </div>
+
+      <div class="memory-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="videos/candles-2023.mov" type="video/quicktime">
+        </video>
+        <p>🎂 2023 · Birthday memories</p>
+      </div>
+
+      <div class="memory-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="videos/candles-2024.mov" type="video/quicktime">
+        </video>
+        <p>🎂 2024 · Birthday memories</p>
+      </div>
+
+      <div class="memory-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="videos/candles-2025.mp4" type="video/mp4">
+        </video>
+        <p>🎂 2025 · Birthday memories</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="love-section">
+  <div class="love-card">
+    <div class="heart">❤️</div>
+    <h2>To my favorite person</h2>
+
+    <p>
+      29 years of you. And I hope there are a million
+      more adventures waiting ahead.
+    </p>
+
+    <p>
+      Спасибо тебе за все наши моменты, за смех,
+      за поддержку, за спонтанные решения и за то,
+      что рядом с тобой даже обычные дни становятся
+      особенными.
+    </p>
+
+    <p>
+      Я хочу путешествовать с тобой, открывать новые
+      места, пробовать всё интересное, смеяться
+      над глупостями и создавать ещё тысячи воспоминаний.
+    </p>
+
+    <p>
+      Happy Birthday, мой Тимурчик!
+      Пусть этот год будет счастливым.
+      Я люблю тебя, пупсик. ❤️
+    </p>
+
+    <div class="signature">Your forever person ♡</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  MADE WITH LOVE · 25 DECEMBER 2026
+</footer>
+
+<script>
+const STORAGE_KEY = 'timur-birthday-2026-progress';
+
+const events = [...document.querySelectorAll('.event')];
+
+let openedCount = 1;
+
+try {
+  const saved = Number(localStorage.getItem(STORAGE_KEY));
+  if (Number.isInteger(saved) && saved >= 1 && saved <= 8) {
+    openedCount = saved;
+  }
+} catch (error) {
+  console.log('Progress storage unavailable');
+}
+
+function renderEvents() {
+  events.forEach((event, index) => {
+    const button = event.querySelector('.event-button');
+
+    event.classList.remove('unlocked', 'open');
+
+    if (index < openedCount) {
+      event.classList.add('unlocked');
+
+      if (index === openedCount - 1) {
+        event.classList.add('open');
+      }
+
+      button.disabled = false;
+      button.textContent = event.classList.contains('open')
+        ? 'Открыто ✓'
+        : 'Посмотреть';
+    } else {
+      button.disabled = true;
+      button.textContent = '🔒';
     }
   });
-}
-renderEvents();
-document.getElementById("secretBtn").addEventListener("click",()=>{
-  const s=document.getElementById("secret");
-  s.classList.add("revealed");
-  document.getElementById("secretBtn").textContent="Сюрприз открыт ❤️";
-  document.getElementById("secretMessage").scrollIntoView({behavior:"smooth",block:"center"});
-});
 
+  const percent = (openedCount / 8) * 100;
+
+  document.getElementById('progressFill').style.width =
+    percent + '%';
+
+  document.getElementById('progressLabel').textContent =
+    `Открыто ${openedCount} из 8 сюрпризов`;
+}
+
+function openEvent(index) {
+  if (index >= openedCount) return;
+
+  const event = events[index];
+
+  if (event.classList.contains('open')) {
+    event.classList.remove('open');
+    return;
+  }
+
+  event.classList.add('open');
+
+  if (index === openedCount - 1 && openedCount < 8) {
+    openedCount++;
+    try {
+      localStorage.setItem(STORAGE_KEY, String(openedCount));
+    } catch (error) {
+      console.log('Progress could not be saved');
+    }
+    renderEvents();
+    event.classList.add('open');
+  }
+
+  event.scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  });
+}
+
+renderEvents();
 </script>
-</body></html>
+
+</body>
+</html>
