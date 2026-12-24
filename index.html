@@ -25,7 +25,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -217,7 +216,10 @@ h1, h2, h3 {
   margin-bottom: 4px;
 }
 
-.event-title { font-weight: 800; font-size: 16px; }
+.event-title {
+  font-weight: 800;
+  font-size: 16px;
+}
 
 .event-button {
   border: 0;
@@ -506,14 +508,14 @@ footer {
 
   <div class="timeline" id="timeline">
 
-    <article class="event unlocked" data-step="0">
+    <article class="event" data-step="0">
       <div class="event-top">
         <div class="event-number">01</div>
         <div class="event-info">
           <div class="event-time">09:00 · Утро</div>
           <div class="event-title">Первый сюрприз ☕</div>
         </div>
-        <button class="event-button" onclick="openEvent(0)">Открыть</button>
+        <button class="event-button" onclick="openEvent(0)">Посмотреть</button>
       </div>
       <div class="event-content">
         <p>
@@ -774,8 +776,10 @@ const events = [...document.querySelectorAll('.event')];
 
 let openedCount = 1;
 
+// Загружаем сохранённый прогресс
 try {
   const saved = Number(localStorage.getItem(STORAGE_KEY));
+
   if (Number.isInteger(saved) && saved >= 1 && saved <= 8) {
     openedCount = saved;
   }
@@ -783,24 +787,22 @@ try {
   console.log('Progress storage unavailable');
 }
 
+// Обновляем доступность сюрпризов и прогресс
 function renderEvents() {
   events.forEach((event, index) => {
     const button = event.querySelector('.event-button');
 
-    event.classList.remove('unlocked', 'open');
-
     if (index < openedCount) {
       event.classList.add('unlocked');
 
-      if (index === openedCount - 1) {
-        event.classList.add('open');
-      }
-
       button.disabled = false;
       button.textContent = event.classList.contains('open')
-        ? 'Открыто ✓'
+        ? 'Скрыть'
         : 'Посмотреть';
+
     } else {
+      event.classList.remove('unlocked', 'open');
+
       button.disabled = true;
       button.textContent = '🔒';
     }
@@ -815,18 +817,25 @@ function renderEvents() {
     `Открыто ${openedCount} из 8 сюрпризов`;
 }
 
+// Открываем выбранный сюрприз
 function openEvent(index) {
-  if (index >= openedCount) return;
+  if (index < 0 || index >= openedCount) return;
 
   const event = events[index];
 
+  // Если карточка уже открыта — просто закрываем её
   if (event.classList.contains('open')) {
     event.classList.remove('open');
+    renderEvents();
     return;
   }
 
+  // Закрываем другие карточки и открываем выбранную
+  events.forEach(item => item.classList.remove('open'));
   event.classList.add('open');
 
+  // Если это последний доступный сюрприз,
+  // разблокируем следующий
   if (index === openedCount - 1 && openedCount < 8) {
     openedCount++;
 
@@ -835,10 +844,12 @@ function openEvent(index) {
     } catch (error) {
       console.log('Progress could not be saved');
     }
-
-    renderEvents();
-    event.classList.add('open');
   }
+
+  renderEvents();
+
+  // Оставляем выбранную карточку открытой
+  event.classList.add('open');
 
   event.scrollIntoView({
     behavior: 'smooth',
@@ -846,6 +857,7 @@ function openEvent(index) {
   });
 }
 
+// При загрузке страницы показываем сохранённый прогресс
 renderEvents();
 </script>
 
